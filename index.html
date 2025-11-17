@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Registration Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f3f6f8;
+      --card:#fff;
+      --accent1:linear-gradient(90deg,#8e2de2,#ff5ac3);
+      --pink:#ffeef6;
+      --muted:#9aa4b2;
+      --shadow: 0 8px 20px rgba(16,24,40,0.08);
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background: linear-gradient(135deg,#eef2f5 0%, #f9f6fb 50%);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px 20px;
+      display:flex;justify-content:center;
+    }
+
+    .page{
+      width:920px;
+      max-width:98%;
+    }
+
+    .badge{background:#f5f7fb;padding:14px;border-radius:8px;text-align:center;box-shadow:var(--shadow);margin-bottom:20px}
+    .badge h3{margin:0;color:#3b49a6;font-weight:700}
+
+    .card{
+      background:var(--pink);
+      border-radius:10px;
+      box-shadow:var(--shadow);
+      padding:22px;
+      border:1px solid rgba(0,0,0,0.03);
+      overflow:hidden;
+    }
+
+    .card .header{
+      background:var(--accent1);
+      color:white;padding:18px;border-radius:8px;margin:-22px -22px 18px -22px;text-align:center;font-size:20px;font-weight:700;
+    }
+
+    form{display:block}
+    .row{display:flex;gap:18px;margin-bottom:14px}
+    .col{flex:1}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+    input[type='text'], input[type='email'], input[type='tel'], select, textarea{
+      width:100%;padding:10px;border-radius:4px;border:1px solid rgba(0,0,0,0.08);background:rgba(255,255,255,0.9);font-size:14px
+    }
+    textarea{min-height:70px;resize:vertical}
+
+    .inline-selects{display:flex;gap:12px}
+    .inline-selects select{flex:1}
+
+    .gender{display:flex;gap:18px;align-items:center}
+    .hobbies{display:flex;flex-wrap:wrap;gap:18px}
+    .hobbies label{display:flex;align-items:center;gap:8px;color:#555}
+
+    .qualification{margin-top:8px;border-top:1px solid rgba(0,0,0,0.04);padding-top:12px}
+    table{width:100%;border-collapse:collapse;background:rgba(255,255,255,0.5);border-radius:6px;overflow:hidden}
+    th,td{padding:12px;border-bottom:1px solid rgba(0,0,0,0.03);font-size:13px;text-align:left}
+    th{background:rgba(255,255,255,0.6);color:#666}
+    td input{width:100%;padding:8px;border-radius:4px;border:1px solid rgba(0,0,0,0.06)}
+
+    .actions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}
+    .btn{padding:10px 16px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+    .btn.reset{background:#fff;border:1px solid rgba(0,0,0,0.06)}
+    .btn.submit{background:linear-gradient(90deg,#b83cf6,#ff2f93);color:#fff}
+    .btn.print{background:#26a69a;color:#fff}
+
+    .footer-space{height:24px}
+
+    /* responsive */
+    @media (max-width:720px){
+      .row{flex-direction:column}
+      .inline-selects{flex-direction:column}
+      .actions{flex-direction:column;align-items:stretch}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="badge">
+      <h3>Modern Registration Form</h3>
+    </div>
+
+    <div class="card">
+      <div class="header">Student Registration Form</div>
+
+      <form id="regForm" onsubmit="return handleSubmit(event)">
+
+        <div class="row">
+          <div class="col">
+            <label for="first">First Name</label>
+            <input id="first" name="first" type="text" placeholder="Enter first name" required>
+          </div>
+          <div class="col">
+            <label for="last">Last Name</label>
+            <input id="last" name="last" type="text" placeholder="Enter last name" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label>Date of Birth</label>
+            <div class="inline-selects">
+              <select name="day" required>
+                <option value="">Day</option>
+                <!-- days -->
+                <script>for(let d=1;d<=31;d++)document.write(`<option>${d}</option>`)</script>
+              </select>
+              <select name="month" required>
+                <option value="">Month</option>
+                <option>January</option>
+                <option>February</option>
+                <option>March</option>
+                <option>April</option>
+                <option>May</option>
+                <option>June</option>
+                <option>July</option>
+                <option>August</option>
+                <option>September</option>
+                <option>October</option>
+                <option>November</option>
+                <option>December</option>
+              </select>
+              <select name="year" required>
+                <option value="">Year</option>
+                <script>for(let y=new Date().getFullYear();y>=1950;y--)document.write(`<option>${y}</option>`)</script>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label for="email">Email ID</label>
+            <input id="email" name="email" type="email" placeholder="Enter email address" required>
+          </div>
+          <div class="col">
+            <label for="mobile">Mobile Number</label>
+            <input id="mobile" name="mobile" type="tel" placeholder="Enter 10-digit mobile number">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label>Gender</label>
+            <div class="gender">
+              <label><input type="radio" name="gender" value="Male" checked> Male</label>
+              <label><input type="radio" name="gender" value="Female"> Female</label>
+              <label><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" placeholder="Enter your full address"></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <div style="flex:1">
+            <label for="city">City</label>
+            <input id="city" name="city" type="text" placeholder="Enter city">
+          </div>
+          <div style="flex:0.8">
+            <label for="pin">PIN Code</label>
+            <input id="pin" name="pin" type="text" placeholder="Enter 6-digit PIN code">
+          </div>
+          <div style="flex:1">
+            <label for="state">State</label>
+            <input id="state" name="state" type="text" placeholder="Enter state">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label for="country">Country</label>
+            <select id="country" name="country">
+              <option value="">Select country</option>
+              <option>India</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Canada</option>
+              <option>Australia</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:8px">
+          <label>Hobbies</label>
+          <div class="hobbies">
+            <label><input type="checkbox" name="hobby" value="Drawing"> Drawing</label>
+            <label><input type="checkbox" name="hobby" value="Sketching"> Sketching</label>
+            <label><input type="checkbox" name="hobby" value="Singing"> Singing</label>
+            <label><input type="checkbox" name="hobby" value="Dancing"> Dancing</label>
+            <label><input type="checkbox" name="hobby" value="Others"> Others</label>
+          </div>
+        </div>
+
+        <div class="qualification">
+          <label style="margin-bottom:10px;display:block">Qualification</label>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:60px">Sr.No.</th>
+                <th>Examination</th>
+                <th>Board</th>
+                <th>Percentage</th>
+                <th>Year of Passing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Class X</td>
+                <td><input name="board_x"></td>
+                <td><input name="perc_x"></td>
+                <td><input name="year_x"></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Class XII</td>
+                <td><input name="board_xii"></td>
+                <td><input name="perc_xii"></td>
+                <td><input name="year_xii"></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Graduation</td>
+                <td><input name="board_grad"></td>
+                <td><input name="perc_grad"></td>
+                <td><input name="year_grad"></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Masters</td>
+                <td><input name="board_mas"></td>
+                <td><input name="perc_mas"></td>
+                <td><input name="year_mas"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:12px">
+          <label>Courses Applied For</label>
+          <div style="display:flex;gap:16px;margin-top:8px">
+            <label><input type="radio" name="course" value="BCA"> BCA</label>
+            <label><input type="radio" name="course" value="B.Com"> B.Com</label>
+            <label><input type="radio" name="course" value="B.Sc"> B.Sc</label>
+            <label><input type="radio" name="course" value="B.A"> B.A</label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn reset" onclick="document.getElementById('regForm').reset();">Reset</button>
+          <button type="button" class="btn print" onclick="window.print();">Save as PDF</button>
+          <button type="submit" class="btn submit">Submit</button>
+        </div>
+
+        <div class="footer-space"></div>
+
+      </form>
+
+    </div>
+
+    <div style="margin-top:18px;padding:18px;background:#eaf7f6;border-radius:8px;text-align:center;color:#0f7f6d;font-weight:700;box-shadow:var(--shadow)">Professional Registration Form</div>
+  </div>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const form = document.getElementById('regForm');
+      const data = new FormData(form);
+      const obj = {};
+      for(const [k,v] of data.entries()){
+        if(obj[k]){
+          if(Array.isArray(obj[k])) obj[k].push(v); else obj[k]=[obj[k],v]
+        } else obj[k]=v;
+      }
+      // simple demo: show collected data in a new window in printable format
+      const w = window.open('', '_blank');
+      w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Registration Data</title><style>body{font-family:Inter,Arial;padding:20px}</style></head><body>');
+      w.document.write('<h2>Submitted Registration Data</h2><pre>'+JSON.stringify(obj,null,2)+'</pre>');
+      w.document.write('<p><button onclick="window.print()">Print / Save as PDF</button></p>');
+      w.document.write('</body></html>');
+      w.document.close();
+      return false;
+    }
+  </script>
+</body>
+</html>
